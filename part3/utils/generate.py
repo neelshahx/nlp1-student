@@ -169,16 +169,9 @@ class Generation:
         return generated_tokens, grouped
 
 def parse_generated_string(generated_string: str) -> int:
-    if "A" in generated_string:
-        return 0
-    elif "B" in generated_string:
-        return 1
-    elif "C" in generated_string:
-        return 2
-    elif "D" in generated_string:
-        return 3
-    else:
-        return -1
+    """Map the first non-whitespace/bracket/quote char A/B/C/D -> 0..3; -1 if unrecognised."""
+    s = generated_string.strip().lstrip("([{\"'*`")
+    return {"A": 0, "B": 1, "C": 2, "D": 3}.get(s[:1], -1)
 
 
 if __name__ == "__main__":
@@ -224,7 +217,8 @@ if __name__ == "__main__":
                 index_for_class = [i for i, x in enumerate(gold_labels) if x == l]   
                 chosen_index = random.sample(index_for_class, args.num_examples_per_class)
                 letter = map_label_to_letter[l]
-                examples_text += f"Input: {examples[chosen_index[0]][0]}\nAnswer: {letter}\n"
+                for idx in chosen_index:
+                    examples_text += f"Input: {examples[idx][0]}\nAnswer: {letter}\n"
             
             examples_folds[fold] = instruction + examples_text
             print(examples_folds)
