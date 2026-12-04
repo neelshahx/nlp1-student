@@ -11,7 +11,7 @@ import torch
 from transformers import T5Tokenizer, T5ForConditionalGeneration
 
 # Prefer project NLTK data (home quota is full; ~/nltk_data/punkt_tab may be incomplete)
-_NLTK_DATA = os.environ.get("NLTK_DATA", "/projects/0/gusr0466/eilia/nltk_data")
+_NLTK_DATA = os.environ.get("NLTK_DATA", os.path.expanduser("~/nltk_data"))
 if _NLTK_DATA not in nltk.data.path:
     nltk.data.path.insert(0, _NLTK_DATA)
 
@@ -70,8 +70,8 @@ if __name__ == "__main__":
     args = argparse.ArgumentParser()
     args.add_argument("--paraphrase_model", type=str, default="DipperParaphraser")
     args.add_argument("--fold", type=int, default=0)
-    args.add_argument("--input_path", type=str, default="/home/eilia/nlp1/part3/data/cross_validation_sets.pkl")
-    args.add_argument("--output_path", type=str, default="/home/eilia/nlp1/part3/data/paraphrases")
+    args.add_argument("--input_path", type=str, default="part3/data/cross_validation_sets.pkl")
+    args.add_argument("--output_path", type=str, default="part3/data/paraphrases")
     args.add_argument("--lex_diversity", type=int, default=40)
     args.add_argument("--order_diversity", type=int, default=20)
     args.add_argument("--top_p", type=float, default=0.75)

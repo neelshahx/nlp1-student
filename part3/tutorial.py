@@ -92,7 +92,7 @@ with open("data/cross_validation_sets.pkl", "wb") as f:
 #
 # These can then be submitted to a Snellius GPU instance, via the `generate-0-shot.sh` file, where you can set various hyperparameters of the generation script. To submit to Snellius run this in the login node's terminal:
 # ```ruby
-# sbatch /nlp1/part3/generate-0-shot.sh
+# sbatch part3/generate-0-shot.sh
 # ```
 
 # %% [markdown]
@@ -105,7 +105,7 @@ with open("data/cross_validation_sets.pkl", "wb") as f:
 #Get all files in the predictions directory
 model_name = "qwen-0.5b-instruct"
 instruction_type = "0-shot"
-output_path = "/home/eilia/nlp1/part3/predictions"
+output_path = "predictions"
 
 results_0_shot = evaluate_predictions(output_path, model_name, instruction_type, print_results=False)
 
@@ -121,7 +121,7 @@ results_0_shot = evaluate_predictions(output_path, model_name, instruction_type,
 # %% [markdown]
 # In order to submit the job that generates predictions with few-shot prompting, use:
 # ```ruby
-# sbatch /home/eilia/nlp1/part3/generate-few-shot.sh
+# sbatch part3/generate-few-shot.sh
 # ```
 
 # %% [markdown]
@@ -131,7 +131,7 @@ results_0_shot = evaluate_predictions(output_path, model_name, instruction_type,
 #Get all files in the predictions directory
 model_name = "qwen-0.5b-instruct"
 instruction_type = "few-shot"
-output_path = "/home/eilia/nlp1/part3/predictions"
+output_path = "predictions"
 
 results_few_shot = evaluate_predictions(output_path, model_name, instruction_type, print_results=False)
 
@@ -180,7 +180,7 @@ plt.show()
 # %% [markdown]
 # To assess the performance of the newly trained model on our task, we need to generate the predictions of the fine-tuned model, before assessing their quality. Our `Generation` class in `generate.py` can load a model and tokenizer based on a LoRA fine-tuned model, given argument `adapter_path` that indicates the path at which we have saved the model during fine-tuning. To do that, submit the following job script:
 # ```ruby
-# sbatch /home/eilia/nlp1/part3/generate-ft-0-shot.sh
+# sbatch part3/generate-ft-0-shot.sh
 # ```
 
 # %% [markdown]
@@ -190,7 +190,7 @@ plt.show()
 #Get all files in the predictions directory
 model_name = "qwen-0.5b-instruct-ft-lora"
 instruction_type = "0-shot"
-output_path = "/home/eilia/nlp1/part3/predictions"
+output_path = "predictions"
 
 results = evaluate_predictions(output_path, model_name, instruction_type, print_results=True)
 
@@ -270,30 +270,30 @@ with open("data/ood_set.pkl", "wb") as f:
 # %% [markdown]
 # Now you can use the `generate.py` script once again on the models you have investigated thus far to analyse the performance in out-of-distribution settings. We have prepared for you relevant .sh job scripts you can submit in order to do that. You can run in the terminal:
 # ```ruby
-# sbatch /home/eilia/nlp1/part3/generate-0-shot-ood.sh
-# sbatch /home/eilia/nlp1/part3/generate-few-shot-ood.sh
-# sbatch /home/eilia/nlp1/part3/generate-ft-0-shot-ood.sh
+# sbatch part3/generate-0-shot-ood.sh
+# sbatch part3/generate-few-shot-ood.sh
+# sbatch part3/generate-ft-0-shot-ood.sh
 # ```
 
 # %% [markdown]
 # Then, we can evaluate the predictions' quality:
 
 # %%
-output_path = "/home/eilia/nlp1/part3/predictions/ood"
+output_path = "predictions/ood"
 model_name = "qwen-0.5b-instruct"
 instruction_type = "0-shot"
 
 results = evaluate_predictions(output_path, model_name, instruction_type)
 
 # %%
-output_path = "/home/eilia/nlp1/part3/predictions/ood"
+output_path = "predictions/ood"
 model_name = "qwen-0.5b-instruct"
 instruction_type = "few-shot"
 
 results =evaluate_predictions(output_path, model_name, instruction_type)
 
 # %%
-output_path = "/home/eilia/nlp1/part3/predictions/ood"
+output_path = "predictions/ood"
 model_name = "qwen-0.5b-instruct-ft-lora"
 instruction_type = "0-shot"
 
@@ -328,13 +328,13 @@ results = evaluate_predictions(output_path, model_name, instruction_type)
 # We conduct our experiments here with the DIPPER model, using the `utils/paraphrase.py` script in the weekly supplementary material. You can submit a job script to run this script and generate the paraphrases using:
 #
 # ```ruby
-# sbatch /home/eilia/nlp1/part3/paraphrase.sh
+# sbatch part3/paraphrase.sh
 # ```
 
 # %% [markdown]
 # After generating the paraphrases, we need to make the classification predictions for the new paraphrased sentences. For that, you can submit the following job script:
 # ```ruby
-# sbatch /part3/generate-0-shot-paraphrases.sh
+# sbatch part3/generate-0-shot-paraphrases.sh
 # ```
 
 # %% [markdown]
@@ -348,13 +348,13 @@ paraphrase_model = "DipperParaphraser"
 
 
 # %%
-with open(f"/home/eilia/nlp1/part3/data/paraphrases/{paraphrase_model}/{fold}/paraphrases.json", "r") as f:
+with open(f"data/paraphrases/{paraphrase_model}/{fold}/paraphrases.json", "r") as f:
     paraphrase_data = json.load(f)
 
-with open(f"/home/eilia/nlp1/part3/predictions/paraphrases/{model_name}_{instruction_type}_{fold}.json", "r") as f:
+with open(f"predictions/paraphrases/{model_name}_{instruction_type}_{fold}.json", "r") as f:
     paraphrase_preds = json.load(f)
 
-with open(f"/home/eilia/nlp1/part3/predictions/{model_name}_{instruction_type}_{fold}.json", "rb") as f:
+with open(f"predictions/{model_name}_{instruction_type}_{fold}.json", "rb") as f:
     original_preds = json.load(f)
 
 # %%
